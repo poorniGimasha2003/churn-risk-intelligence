@@ -5,11 +5,11 @@ This project takes a messy customer table and goes all the way to a **business d
 
 > **Note:** the dataset is **synthetic** (made-up) and used for learning. The results show the method, not real business performance.
 
-![Project workflow](images/01_workflow.png)
+![Project workflow](01_workflow.png)
 
 ## At a glance
 
-| | |
+| Item | Result |
 |---|---|
 | Data | 2,500 customers after cleaning, 12.4% churned (310) |
 | Best model | Logistic regression (5-fold cross-validated recall 0.67) |
@@ -20,22 +20,22 @@ This project takes a messy customer table and goes all the way to a **business d
 
 25 duplicates removed, messy labels fixed (`M`, `F`, `Male` became `male` / `female`), city spelling fixed, and 5 columns dropped for clear reasons.
 
-![Data cleaning](images/02_cleaning.png)
+![Data cleaning](02_cleaning.png)
 
 ## 2. Catching data leakage
 
 `refund_issued` looked perfect: 78% of customers with a refund churned. But a refund is given **after** the customer leaves, so the model would be using information from the future. I dropped it.
 Rule used: *would I know this value at prediction time?*
 
-![Data leakage](images/03_leakage.png)
+![Data leakage](03_leakage.png)
 
 ## 3. What is linked to churn?
 
-![EDA findings](images/04_eda_findings.png)
+![EDA findings](04_eda_findings.png)
 
 Each column was tested with the right statistical test (chi-square, t-test, Mann-Whitney U).
 
-![Statistical tests](images/05_stat_tests.png)
+![Statistical tests](05_stat_tests.png)
 
 Contract type, support calls, tenure and late payments are strongly linked to churn. Gender, city and data usage are not.
 
@@ -43,14 +43,14 @@ Contract type, support calls, tenure and late payments are strongly linked to ch
 
 The data is split 80/20 (stratified, so both parts keep 12.4% churn). Every value that is learned from data (median, most common value, scaling, categories) is learned from the **train set only**, then applied to both train and test.
 
-![Pipeline](images/06_pipeline.png)
+![Pipeline](06_pipeline.png)
 
 ## 5. Comparing models fairly
 
 The first random forest memorised the training data (train recall 1.00, test recall 0.05). So models were compared with 5-fold cross-validation on the train set only, and the test set was kept for the final exam.
 Tuning the regularisation setting `C` (0.01 to 10) made no real difference, so the default was kept.
 
-![Model comparison](images/07_model_comparison.png)
+![Model comparison](07_model_comparison.png)
 
 ## 6. Choosing the cut-off by business cost
 
@@ -61,17 +61,17 @@ With only 12% churners, accuracy is misleading, so I used recall and precision. 
 
 I chose **0.4** for the SMS case.
 
-![Cut-off choice](images/08_cutoff_choice.png)
+![Cut-off choice](08_cutoff_choice.png)
 
 ## 7. Final result
 
-![Confusion matrix](images/09_confusion_matrix.png)
+![Confusion matrix](09_confusion_matrix.png)
 
-![Model vs random](images/11_model_vs_random.png)
+![Model vs random](11_model_vs_random.png)
 
 ## 8. What drives churn
 
-![Churn drivers](images/10_churn_drivers.png)
+![Churn drivers](10_churn_drivers.png)
 
 The model agrees with the statistical tests: monthly contracts, short tenure, many support calls and late payments push toward leaving. Longer contracts keep customers.
 
@@ -93,7 +93,7 @@ Python, pandas, NumPy, SciPy, scikit-learn, Jupyter / Google Colab.
 churn-risk-intelligence/
 ├── churn_risk_analysis.ipynb      (full analysis)
 ├── customer_churn_synthetic.csv
-├── images/                        (charts used in this README)
+├── 01_workflow.png ... 11_model_vs_random.png   (charts used in this README)
 └── README.md
 ```
 
